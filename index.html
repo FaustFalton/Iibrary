@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library Management — OOP in JavaScript</title>
+  <meta name="description" content="A small library management system built with object-oriented JavaScript.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230f766e%27/%3E%3Cpath d=%27M9 8h5v16H9zM16 8h7v16h-7z%27 fill=%27white%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <h1>Library Management</h1>
+        <p class="subtitle">Object-oriented JavaScript · no frameworks</p>
+      </div>
+      <label class="today">
+        <span>Today (simulated)</span>
+        <input type="date" id="today-input">
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" id="stats" aria-label="Library statistics"></section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab is-active" role="tab" aria-selected="true" data-tab="items">Catalog</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="members">Members</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="loans">Loans</button>
+    </nav>
+
+    <!-- ================= CATALOG ================= -->
+    <section class="panel" id="panel-items" role="tabpanel">
+      <div class="grid-2">
+        <form id="item-form" class="card">
+          <h2>Add an item</h2>
+          <label>Type
+            <select name="type" id="item-type">
+              <option value="Book">Book</option>
+              <option value="Magazine">Magazine</option>
+              <option value="DVD">DVD</option>
+            </select>
+          </label>
+          <label>Title <input name="title" required></label>
+          <label>Year <input name="year" type="number" min="1000" max="2100"></label>
+          <div data-for="Book">
+            <label>Author <input name="author"></label>
+            <label>ISBN <input name="isbn"></label>
+            <label>Pages <input name="pages" type="number" min="1"></label>
+          </div>
+          <div data-for="Magazine" hidden>
+            <label>Issue <input name="issue"></label>
+          </div>
+          <div data-for="DVD" hidden>
+            <label>Duration (minutes) <input name="durationMinutes" type="number" min="1"></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Add item</button>
+        </form>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Catalog</h2>
+            <div class="filters">
+              <label class="sr-only" for="item-search">Search</label>
+              <input id="item-search" type="search" placeholder="Search title or author…">
+              <label class="sr-only" for="item-filter">Type</label>
+              <select id="item-filter">
+                <option value="All">All types</option>
+                <option value="Book">Books</option>
+                <option value="Magazine">Magazines</option>
+                <option value="DVD">DVDs</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Type</th><th>Loan / fee</th><th>Status</th><th></th></tr></thead>
+              <tbody id="items-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MEMBERS ================= -->
+    <section class="panel" id="panel-members" role="tabpanel" hidden>
+      <div class="grid-2">
+        <form id="member-form" class="card">
+          <h2>Add a member</h2>
+          <label>Type
+            <select name="type">
+              <option value="Student">Student (3 items, 50% off late fees)</option>
+              <option value="Staff">Staff (5 items)</option>
+            </select>
+          </label>
+          <label>Full name <input name="name" required></label>
+          <label>Email <input name="email" type="email"></label>
+          <button type="submit" class="btn btn-primary">Add member</button>
+        </form>
+
+        <div class="card">
+          <h2>Members</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Type</th><th>On loan</th><th></th></tr></thead>
+              <tbody id="members-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOANS ================= -->
+    <section class="panel" id="panel-loans" role="tabpanel" hidden>
+      <div class="grid-2">
+        <form id="loan-form" class="card">
+          <h2>Borrow an item</h2>
+          <label>Member <select name="memberId" id="loan-member" required></select></label>
+          <label>Item <select name="itemId" id="loan-item" required></select></label>
+          <p class="hint" id="loan-hint"></p>
+          <button type="submit" class="btn btn-primary">Borrow</button>
+        </form>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Loans</h2>
+            <label class="check"><input type="checkbox" id="show-returned"> Show returned</label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Item</th><th>Member</th><th>Due</th><th>Late fee</th><th></th></tr></thead>
+              <tbody id="loans-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button class="btn btn-ghost" id="reset-btn" type="button">Reset demo data</button>
+      <span>Data is saved in your browser (localStorage).</span>
+    </footer>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
